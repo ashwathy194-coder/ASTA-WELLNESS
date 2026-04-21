@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Asta Mind Wellness – Registration</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  :root {
+    --purple:#534AB7;
+    --purple-light:#EEEDFE;
+    --purple-mid:#7F77DD;
+    --purple-deep:#3C3489;
+    --border:#DDD9F8;
+    --text:#1A1637;
+    --text-sec:#5A5490;
+    --text-muted:#9691C4;
+    --bg:#F8F7FF;
+    --white:#FFFFFF;
+    --radius:14px;
+    --radius-sm:8px;
+  }
+
+  body {
+    font-family:'DM Sans',sans-serif;
+    background: linear-gradient(135deg,#EAE8FD 0%,#F5F4FF 50%,#EDE9FE 100%);
+    min-height:100vh;
+    padding:32px 16px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .page-wrap {
+    width:100%;
+    max-width:520px;
+  }
+
+  /* ---- TABS ---- */
+  .tabs {
+    display:flex;
+    gap:8px;
+    margin-bottom:18px;
+  }
+  .tab {
+    flex:1;
+    padding:9px 14px;
+    font-family:'DM Sans',sans-serif;
+    font-size:13px;
+    font-weight:500;
+    border-radius:10px;
+    border:1.5px solid var(--border);
+    background:rgba(255,255,255,0.7);
+    color:var(--text-sec);
+    cursor:pointer;
+    text-align:center;
+    transition:all 0.18s;
+  }
+  .tab.active {
+    background:var(--purple);
+    color:#fff;
+    border-color:var(--purple);
+  }
+
+  /* ---- CARD ---- */
+  .card {
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:28px 24px;
+    box-shadow:0 4px 32px rgba(83,74,183,0.10);
+  }
+
+  /* ---- HEADER ---- */
+  .header {
+    text-align:center;
+    margin-bottom:24px;
+    padding-bottom:20px;
+    border-bottom:1px solid var(--border);
+  }
+  .logo-ring {
+    width:58px;height:58px;
+    border-radius:50%;
+    background:var(--purple-light);
+    border:2px solid #AFA9EC;
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 12px;
+  }
+  .brand {
+    font-family:'DM Serif Display',serif;
+    font-size:19px;
+    color:var(--purple-deep);
+    margin-bottom:3px;
+  }
+  .tagline {
+    font-size:11px;
+    color:var(--purple-mid);
+    letter-spacing:1px;
+    text-transform:uppercase;
+    font-weight:500;
+    margin-bottom:10px;
+  }
+  .form-title {
+    font-size:14px;
+    font-weight:600;
+    color:var(--text);
+    margin-bottom:3px;
+  }
+  .form-sub {
+    font-size:12px;
+    color:var(--text-sec);
+    line-height:1.6;
+  }
+
+  /* ---- SECTION LABEL ---- */
+  .section-label {
+    font-size:10.5px;
+    font-weight:600;
+    color:var(--purple-mid);
+    letter-spacing:0.9px;
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+
+  /* ---- FIELDS ---- */
+  .field { margin-bottom:14px; }
+  label {
+    display:block;
+    font-size:12px;
+    font-weight:500;
+    color:var(--text-sec);
+    margin-bottom:5px;
+    letter-spacing:0.2px;
+  }
+  input[type=text],input[type=date],input[type=email],input[type=tel],select {
+    width:100%;
+    padding:9px 12px;
+    font-size:14px;
+    font-family:'DM Sans',sans-serif;
+    border:1px solid var(--border);
+    border-radius:var(--radius-sm);
+    background:var(--bg);
+    color:var(--text);
+    outline:none;
+    transition:border-color 0.15s,box-shadow 0.15s;
+  }
+  input:focus,select:focus {
+    border-color:var(--purple-mid);
+    box-shadow:0 0 0 3px #EEEDFE;
+    background:#fff;
+  }
+  .row { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
+
+  /* ---- CHIPS ---- */
+  .chips { display:flex;flex-wrap:wrap;gap:7px;margin-top:2px; }
+  .chip {
+    padding:6px 12px;
+    font-size:12px;
+    font-family:'DM Sans',sans-serif;
+    border:1px solid var(--border);
+    border-radius:20px;
+    cursor:pointer;
+    color:var(--text-sec);
+    background:var(--bg);
+    transition:all 0.15s;
+    user-select:none;
+  }
+  .chip.active {
+    background:var(--purple-light);
+    border-color:var(--purple-mid);
+    color:var(--purple-deep);
+    font-weight:500;
+  }
+
+  hr.divider { border:none;border-top:1px solid var(--border);margin:18px 0; }
+
+  /* ---- SUBMIT ---- */
+  .submit {
+    width:100%;
+    padding:12px;
+    font-size:14px;
+    font-family:'DM Sans',sans-serif;
+    font-weight:600;
+    border-radius:var(--radius-sm);
+    border:none;
+    background:var(--purple);
+    color:#fff;
+    cursor:pointer;
+    margin-top:8px;
+    letter-spacing:0.3px;
+    transition:background 0.15s,transform 0.1s;
+  }
+  .submit:hover { background:var(--purple-deep); }
+  .submit:active { transform:scale(0.99); }
+
+  .note {
+    font-size:11px;
+    color:var(--text-muted);
+    text-align:center;
+    margin-top:12px;
+    line-height:1.6;
+  }
+
+  /* ---- SUCCESS ---- */
+  .success {
+    display:none;
+    text-align:center;
+    padding:36px 20px;
+  }
+  .s-ring {
+    width:60px;height:60px;
+    background:var(--purple-light);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 16px;
+    border:2px solid #AFA9EC;
+  }
+
+  /* ---- RESPONSES TABLE ---- */
+  .responses-panel { display:none; }
+  .responses-panel.active { display:block; }
+  .resp-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:14px;
+  }
+  .resp-count {
+    background:var(--purple-light);
+    color:var(--purple-deep);
+    font-size:12px;
+    font-weight:600;
+    padding:4px 10px;
+    border-radius:20px;
+  }
+  .clear-btn {
+    font-size:12px;
+    color:#E53E3E;
+    background:none;
+    border:1px solid #FED7D7;
+    border-radius:6px;
+    padding:4px 10px;
+    cursor:pointer;
+    font-family:'DM Sans',sans-serif;
+  }
+  .no-resp {
+    text-align:center;
+    padding:36px 0;
+    color:var(--text-muted);
+    font-size:13px;
+  }
+  .resp-card {
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:var(--radius-sm);
+    padding:14px;
+    margin-bottom:10px;
+    font-size:12.5px;
+  }
+  .resp-card .resp-name {
+    font-weight:600;
+    font-size:14px;
+    color:var(--text);
+    margin-bottom:6px;
+  }
+  .resp-card .resp-row {
+    display:flex;gap:8px;flex-wrap:wrap;margin-bottom:3px;
+  }
+  .resp-tag {
+    background:var(--purple-light);
+    color:var(--purple-deep);
+    border-radius:10px;
+    padding:2px 8px;
+    font-size:11px;
+    font-weight:500;
+  }
+  .resp-detail {
+    color:var(--text-sec);
+    margin-bottom:2px;
+    font-size:12px;
+  }
+  .resp-time {
+    font-size:11px;
+    color:var(--text-muted);
+    margin-top:6px;
+  }
+  .export-btn {
+    width:100%;
+    padding:10px;
+    font-size:13px;
+    font-family:'DM Sans',sans-serif;
+    font-weight:500;
+    border-radius:var(--radius-sm);
+    border:1.5px solid var(--purple);
+    background:transparent;
+    color:var(--purple);
+    cursor:pointer;
+    margin-top:10px;
+    transition:all 0.15s;
+  }
+  .export-btn:hover { background:var(--purple-light); }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('form')">📋 Registration Form</div>
+    <div class="tab" onclick="switchTab('responses')">📊 Responses</div>
+  </div>
+
+  <!-- ===== FORM CARD ===== -->
+  <div class="card" id="formPanel">
+    <div id="formCard">
+
+      <div class="header">
+        <div class="logo-ring">
+          <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="13" cy="13" r="10" stroke="#534AB7" stroke-width="1.5"/>
+            <path d="M8 16c1-3 2.5-5 5-5s4 2 5 5" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="13" cy="9" r="1.5" fill="#534AB7"/>
+          </svg>
+        </div>
+        <div class="brand">Asta Mind Wellness</div>
+        <div class="tagline">Wellness From Within</div>
+        <div class="form-title">Counselling Registration Form</div>
+        <div class="form-sub">Take the first step — fill in a few details and we'll reach out to you soon.</div>
+      </div>
+
+      <div class="section-label">Personal Details</div>
+
+      <div class="field">
+        <label>Full name *</label>
+        <input type="text" id="name" placeholder="Your full name"/>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Date of birth *</label>
+          <input type="date" id="dob" onchange="calcAge()"/>
+        </div>
+        <div class="field">
+          <label>Age</label>
+          <input type="text" id="age" placeholder="Auto-filled" readonly style="background:#f0eeff;color:var(--text-sec);cursor:default;"/>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Sex *</label>
+        <select id="sex">
+          <option value="">Select</option>
+          <option>Male</option>
+          <option>Female</option>
+        </select>
+      </div>
+
+      <div class="field">
+          <label>Marital status</label>
+          <select id="marital">
+            <option value="">Select</option>
+            <option>Single</option>
+            <option>Married</option>
+            <option>Divorced</option>
+            <option>Separated</option>
+            <option>Widowed</option>
+            <option>Prefer not to say</option>
+          </select>
+      </div>
+
+      <div class="field">
+        <label>Occupation</label>
+        <select id="occ">
+          <option value="">Select</option>
+          <option>Student</option>
+          <option>Working professional</option>
+          <option>Self-employed</option>
+          <option>Homemaker</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Address</label>
+        <input type="text" id="address" placeholder="Street, Area, City, Pincode"/>
+      </div>
+
+      <hr class="divider">
+      <div class="section-label">What brings you here?</div>
+
+      <div class="field">
+        <label>Choose all that apply</label>
+        <div class="chips" id="concerns">
+          <div class="chip" onclick="toggle(this)">Stress &amp; anxiety</div>
+          <div class="chip" onclick="toggle(this)">Relationship / breakup</div>
+          <div class="chip" onclick="toggle(this)">Academics</div>
+          <div class="chip" onclick="toggle(this)">Family issues</div>
+          <div class="chip" onclick="toggle(this)">Work pressure</div>
+          <div class="chip" onclick="toggle(this)">Self-esteem</div>
+          <div class="chip" onclick="toggle(this)">Grief / loss</div>
+          <div class="chip" onclick="toggle(this)">Other</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Language preference</label>
+        <div class="chips" id="lang">
+          <div class="chip" onclick="toggleSingle(this,'lang')">English</div>
+          <div class="chip" onclick="toggleSingle(this,'lang')">Hindi</div>
+          <div class="chip" onclick="toggleSingle(this,'lang')">Kannada</div>
+          <div class="chip" onclick="toggleSingle(this,'lang')">Tamil</div>
+          <div class="chip" onclick="toggleSingle(this,'lang')">Telugu</div>
+          <div class="chip" onclick="toggleSingle(this,'lang')">Malayalam</div>
+        </div>
+      </div>
+
+      <hr class="divider">
+      <div class="section-label">Contact Info</div>
+
+      <div class="field">
+        <label>How did you hear about us?</label>
+        <select id="referral">
+          <option value="">Select</option>
+          <option>Friend / Family</option>
+          <option>Instagram</option>
+          <option>Facebook</option>
+          <option>Google Search</option>
+          <option>Doctor / Hospital</option>
+          <option>College / University</option>
+          <option>Workplace</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Gmail address *</label>
+        <input type="email" id="email" placeholder="yourname@gmail.com"/>
+      </div>
+
+      <div class="field">
+        <label>Phone number (India) *</label>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span style="padding:9px 12px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:14px;color:var(--text-sec);white-space:nowrap;">🇮🇳 +91</span>
+          <input type="tel" id="phone" placeholder="10-digit mobile number" maxlength="10" style="flex:1;"/>
+        </div>
+      </div>
+
+      <button class="submit" onclick="submitForm()">Submit Registration</button>
+      <div class="note">Your details are kept strictly confidential. This form is only used for session scheduling by Asta Mind Wellness.</div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success" id="successCard">
+      <div class="s-ring">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M5 12.5L9.5 17L19 8" stroke="#534AB7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div style="font-size:17px;font-family:'DM Serif Display',serif;color:var(--text);margin-bottom:6px;">You're registered!</div>
+      <div style="font-size:13px;color:var(--text-sec);line-height:1.7;margin-bottom:18px;">Thank you for reaching out to <span style="color:var(--purple);font-weight:600;">Asta Mind Wellness</span>. We'll contact you on your Gmail or phone soon to confirm your session.</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:20px;">Take care of yourself — you took a brave first step. 💜</div>
+      <button class="submit" onclick="resetForm()">Submit another response</button>
+    </div>
+  </div>
+
+  <!-- ===== RESPONSES PANEL ===== -->
+  <div class="card" id="responsesPanel" style="display:none;">
+    <div class="resp-header">
+      <div>
+        <div class="section-label" style="margin-bottom:4px;">Submitted Responses</div>
+        <span class="resp-count" id="respCount">0 responses</span>
+      </div>
+      <button class="clear-btn" onclick="clearAll()">🗑 Clear all</button>
+    </div>
+    <div id="respList"><div class="no-resp">No responses yet.<br>Submissions will appear here.</div></div>
+    <button class="export-btn" onclick="exportCSV()">⬇ Export as CSV</button>
+  </div>
+
+</div>
+
+<script>
+  const STORAGE_KEY = 'asta_responses';
+
+  function getResponses() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+    catch(e) { return []; }
+  }
+  function saveResponses(arr) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+  }
+
+  function calcAge(){
+    var dob = document.getElementById('dob').value;
+    if(!dob){ document.getElementById('age').value=''; return; }
+    var today = new Date(), birth = new Date(dob);
+    var age = today.getFullYear() - birth.getFullYear();
+    var m = today.getMonth() - birth.getMonth();
+    if(m < 0 || (m===0 && today.getDate() < birth.getDate())) age--;
+    document.getElementById('age').value = age > 0 ? age + ' years' : '';
+  }
+
+  function toggle(el){ el.classList.toggle('active'); }
+  function toggleSingle(el,gid){
+    document.querySelectorAll('#'+gid+' .chip').forEach(c=>c.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll('.tab').forEach((t,i)=>{
+      t.classList.toggle('active', (i===0&&tab==='form')||(i===1&&tab==='responses'));
+    });
+    document.getElementById('formPanel').style.display = tab==='form'?'block':'none';
+    document.getElementById('responsesPanel').style.display = tab==='responses'?'block':'none';
+    if(tab==='responses') renderResponses();
+  }
+
+  function submitForm() {
+    var name  = document.getElementById('name').value.trim();
+    var dob   = document.getElementById('dob').value;
+    var email = document.getElementById('email').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var sex   = document.getElementById('sex').value;
+
+    if(!name)  { alert('Please enter your full name.'); return; }
+    if(!dob)   { alert('Please enter your date of birth.'); return; }
+    if(!sex)   { alert('Please select your sex.'); return; }
+    if(!email) { alert('Please enter your Gmail address.'); return; }
+    if(!phone || phone.length<10 || !/^\d{10}$/.test(phone)) {
+      alert('Please enter a valid 10-digit Indian mobile number.'); return;
+    }
+
+    var concerns = [...document.querySelectorAll('#concerns .chip.active')].map(c=>c.textContent).join(', ');
+    var lang     = document.querySelector('#lang .chip.active')?.textContent || '';
+
+    var entry = {
+      id: Date.now(),
+      timestamp: new Date().toLocaleString('en-IN'),
+      name, dob, age: document.getElementById('age').value, sex,
+      marital: document.getElementById('marital').value,
+      occ:     document.getElementById('occ').value,
+      address: document.getElementById('address').value.trim(),
+      concerns, lang, email,
+      phone: '+91 ' + phone,
+      referral: document.getElementById('referral').value
+    };
+
+    var arr = getResponses();
+    arr.unshift(entry);
+    saveResponses(arr);
+
+    document.getElementById('formCard').style.display  = 'none';
+    document.getElementById('successCard').style.display = 'block';
+  }
+
+  function resetForm() {
+    document.getElementById('address').value = '';
+    document.getElementById('referral').value = '';
+    document.getElementById('name').value  = '';
+    document.getElementById('dob').value   = '';
+    document.getElementById('age').value   = '';
+    document.getElementById('email').value = '';
+    document.getElementById('phone').value = '';
+    document.getElementById('sex').value    = '';
+    document.getElementById('gender').value = '';
+    document.getElementById('marital').value= '';
+    document.getElementById('occ').value   = '';
+    document.querySelectorAll('.chip.active').forEach(c=>c.classList.remove('active'));
+    document.getElementById('formCard').style.display   = 'block';
+    document.getElementById('successCard').style.display= 'none';
+  }
+
+  function renderResponses() {
+    var arr = getResponses();
+    var el  = document.getElementById('respList');
+    var cnt = document.getElementById('respCount');
+    cnt.textContent = arr.length + (arr.length===1?' response':' responses');
+    if(!arr.length){
+      el.innerHTML='<div class="no-resp">No responses yet.<br>Submissions will appear here.</div>';
+      return;
+    }
+    el.innerHTML = arr.map(r=>`
+      <div class="resp-card">
+        <div class="resp-name">${r.name}</div>
+        <div class="resp-row">
+          ${r.sex?`<span class="resp-tag">${r.sex}</span>`:''}
+          ${r.marital?`<span class="resp-tag">${r.marital}</span>`:''}
+          ${r.occ?`<span class="resp-tag">${r.occ}</span>`:''}
+          ${r.lang?`<span class="resp-tag">🗣 ${r.lang}</span>`:''}
+        </div>
+        <div class="resp-detail">🎂 DOB: ${r.dob}</div>
+        <div class="resp-detail">📧 ${r.email} &nbsp;|&nbsp; 📱 ${r.phone}</div>
+        ${r.address?`<div class="resp-detail">📍 ${r.address}</div>`:''}
+        ${r.concerns?`<div class="resp-detail">💬 ${r.concerns}</div>`:''}
+        ${r.referral?`<div class="resp-detail">🔗 Referred via: ${r.referral}</div>`:''}
+        <div class="resp-time">Submitted: ${r.timestamp}</div>
+      </div>
+    `).join('');
+  }
+
+  function clearAll() {
+    if(confirm('Delete all responses? This cannot be undone.')) {
+      localStorage.removeItem(STORAGE_KEY);
+      renderResponses();
+    }
+  }
+
+  function exportCSV() {
+    var arr = getResponses();
+    if(!arr.length){ alert('No responses to export.'); return; }
+    var headers = ['Name','DOB','Age','Sex','Marital Status','Occupation','Address','Concerns','Language','Email','Phone','Referral','Submitted'];
+    var rows = arr.map(r=>[r.name,r.dob,r.age,r.sex,r.marital,r.occ,r.address,r.concerns,r.lang,r.email,r.phone,r.referral,r.timestamp].map(v=>`"${(v||'').replace(/"/g,'""')}"`).join(','));
+    var csv = [headers.join(','),...rows].join('\n');
+    var a = document.createElement('a');
+    a.href = 'data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+    a.download = 'asta_mind_wellness_responses.csv';
+    a.click();
+  }
+</script>
+</body>
+</html>
